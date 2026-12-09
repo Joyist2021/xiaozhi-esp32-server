@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>xiaozhi-esp32-server-web</Name>
+  <Repository>ghcr.nju.edu.cn/xinnan-tech/xiaozhi-esp32-server:web_latest</Repository>
+  <Registry>https://github.com/xinnan-tech/xiaozhi-esp32-server</Registry>
+  <Network>host</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/xinnan-tech/xiaozhi-esp32-server</Support>
+  <Overview>xiaozhi 全模块 - 智控台 manager-api + manager-web（host 网络，占用宿主机 8002）。</Overview>
+  <Category>MediaServer: </Category>
+  <MasterC>false</MasterC>
+  <Master/>
+  <Icon/>
+  <Requires/>
+  <Config Name="上传目录" Target="/uploadfile" Default="/mnt/user/appdata/xiaozhi/uploadfile" Mode="rw" Type="path" Description="对应 compose 的 ./uploadfile"/>
+  <Config Name="时区" Target="TZ" Default="Asia/Shanghai" Mode="" Type="variable" Description=""/>
+  <Config Name="数据库连接URL" Target="SPRING_DATASOURCE_DRUID_URL" Default="jdbc:mysql://127.0.0.1:3306/xiaozhi_esp32_server?useUnicode=true&amp;characterEncoding=UTF-8&amp;serverTimezone=Asia/Shanghai&amp;nullCatalogMeansCurrent=true&amp;connectTimeout=30000&amp;socketTimeout=30000&amp;autoReconnect=true&amp;failOverReadOnly=false&amp;maxReconnects=10" Mode="" Type="variable" Description="host 网络下用 127.0.0.1 连本机 MySQL"/>
+  <Config Name="数据库用户" Target="SPRING_DATASOURCE_DRUID_USERNAME" Default="root" Mode="" Type="variable" Description=""/>
+  <Config Name="数据库密码" Target="SPRING_DATASOURCE_DRUID_PASSWORD" Default="123456" Mode="" Type="variable" Description="需与 db 容器 MYSQL_ROOT_PASSWORD 一致"/>
+  <Config Name="Redis主机" Target="SPRING_DATA_REDIS_HOST" Default="127.0.0.1" Mode="" Type="variable" Description="host 网络下用 127.0.0.1 连本机 Redis"/>
+  <Config Name="Redis密码" Target="SPRING_DATA_REDIS_PASSWORD" Default="" Mode="" Type="variable" Description="留空"/>
+  <Config Name="Redis端口" Target="SPRING_DATA_REDIS_PORT" Default="6379" Mode="" Type="variable" Description=""/>
+  <ExtraParams></ExtraParams>
+  <PostArgs></PostArgs>
+  <CPUset/>
+  <DateInstalled></DateInstalled>
+  <DonateText/>
+  <DonateLink/>
+</Container>

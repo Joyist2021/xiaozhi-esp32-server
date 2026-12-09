@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>xiaozhi-esp32-server-db</Name>
+  <Repository>mysql:latest</Repository>
+  <Registry>https://hub.docker.com/_/mysql</Registry>
+  <Network>host</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/xinnan-tech/xiaozhi-esp32-server</Support>
+  <Overview>xiaozhi 全模块 - MySQL 数据库（host 网络，占用宿主机 3306）。先建此容器，再建 web 与 server。</Overview>
+  <Category>Database: </Category>
+  <MasterC>false</MasterC>
+  <Master/>
+  <Icon/>
+  <Requires/>
+  <Config Name="数据库数据目录" Target="/var/lib/mysql" Default="/mnt/user/appdata/xiaozhi/mysql" Mode="rw" Type="path" Description="对应 compose 的 ./mysql/data"/>
+  <Config Name="时区" Target="TZ" Default="Asia/Shanghai" Mode="" Type="variable" Description=""/>
+  <Config Name="MYSQL_ROOT_PASSWORD" Target="MYSQL_ROOT_PASSWORD" Default="123456" Mode="" Type="variable" Description="数据库 root 密码，web 容器需与之一致"/>
+  <Config Name="MYSQL_DATABASE" Target="MYSQL_DATABASE" Default="xiaozhi_esp32_server" Mode="" Type="variable" Description="自动创建的库名"/>
+  <Config Name="MYSQL_INITDB_ARGS" Target="MYSQL_INITDB_ARGS" Default="--character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci" Mode="" Type="variable" Description="字符集"/>
+  <ExtraParams></ExtraParams>
+  <PostArgs></PostArgs>
+  <CPUset/>
+  <DateInstalled></DateInstalled>
+  <DonateText/>
+  <DonateLink/>
+</Container>

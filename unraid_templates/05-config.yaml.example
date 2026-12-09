@@ -1,0 +1,20 @@
+# 放到宿主机 /mnt/user/appdata/xiaozhi/data/.config.yaml
+# 注意：这是隐藏文件，文件名前面有点
+# host 网络下 manager-api 地址用 127.0.0.1；若是 bridge 网络则改用宿主机局域网 IP
+
+server:
+  ip: 0.0.0.0
+  port: 8000
+  # http 服务的端口，用于视觉分析接口
+  http_port: 8003
+  # 视觉分析对外地址：改成宿主机局域网 IP（ESP32/外部访问用，不能用 127.0.0.1）
+  vision_explain: http://192.168.1.100:8003/mcp/vision/explain
+
+manager-api:
+  # host 网络下 Web 容器就在本机 8002 端口
+  url: http://127.0.0.1:8002/xiaozhi
+  # 在智控台【参数管理】里复制 server.secret 的参数值填到这里
+  secret: 这里填server.secret的值
+
+# 默认系统提示词模板文件
+prompt_template: agent-base-prompt.txt
