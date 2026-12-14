@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Container version="2">
+  <Name>xiaozhi-esp32-server-db</Name>
+  <Repository>mysql:latest</Repository>
+  <Registry>https://hub.docker.com/_/mysql</Registry>
+  <Network>xiaozhi-net</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/xinnan-tech/xiaozhi-esp32-server/issues</Support>
+  <Project>https://github.com/xinnan-tech/xiaozhi-esp32-server</Project>
+  <Overview>
+    <![CDATA[
+    MySQL 数据库（xiaozhi_esp32_server）。<br>
+    对应 compose 中的 xiaozhi-esp32-server-db 服务，仅通过 xiaozhi-net 暴露给其他容器，不映射宿主机端口。<br>
+    数据目录: /mnt/user/appdata/xiaozhi/mysql/data。<br>
+    请先启动本容器与 -redis，再启动 -web。
+    ]]>
+  </Overview>
+  <Category>HomeAutomation:</Category>
+  <Cron/>
+  <Watch/>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled></DateInstalled>
+  <DonateURL/>
+  <ChangelogURL/>
+  <Config Name="MySQL 数据目录" Target="/mnt/user/appdata/xiaozhi/mysql/data" Default="/var/lib/mysql" Mode="rw" Description="必须为空目录或已有数据库数据，对应 compose 的 ./mysql/data:/var/lib/mysql。" Type="Path"/>
+  <Config Name="时区" Target="TZ" Default="Asia/Shanghai" Mode="" Description="容器时区。" Type="Variable"/>
+  <Config Name="MySQL root 密码" Target="MYSQL_ROOT_PASSWORD" Default="123456" Mode="" Description="须与 -web 容器 SPRING_DATASOURCE_DRUID_PASSWORD 一致。" Type="Variable"/>
+  <Config Name="初始化数据库名" Target="MYSQL_DATABASE" Default="xiaozhi_esp32_server" Mode="" Description="首次启动自动创建该库。" Type="Variable"/>
+  <Config Name="初始化参数" Target="MYSQL_INITDB_ARGS" Default="--character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci" Mode="" Description="对应 compose 中 MYSQL_INITDB_ARGS 引号内的内容。" Type="Variable"/>
+</Container>

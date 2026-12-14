@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Container version="2">
+  <Name>xiaozhi-esp32-server-redis</Name>
+  <Repository>redis:8.0</Repository>
+  <Registry>https://hub.docker.com/_/redis</Registry>
+  <Network>xiaozhi-net</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/xinnan-tech/xiaozhi-esp32-server/issues</Support>
+  <Project>https://github.com/xinnan-tech/xiaozhi-esp32-server</Project>
+  <Overview>
+    <![CDATA[
+    Redis 缓存，供智控台（manager-api）使用。<br>
+    对应 compose 中的 xiaozhi-esp32-server-redis 服务，无宿主机端口映射、无密码，仅通过 xiaozhi-net 暴露 6379。<br>
+    与 -db 容器一同最先启动。
+    ]]>
+  </Overview>
+  <Category>HomeAutomation:</Category>
+  <Cron/>
+  <Watch/>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled></DateInstalled>
+  <DonateURL/>
+  <ChangelogURL/>
+</Container>
